@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Login | AR Bank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body class="auth-layout">
+    <main class="auth-shell">
+      <section class="auth-card form-card">
+        <div class="auth-heading">
+          <div class="auth-brand">
+            <span class="brand-icon">AR</span>
+            <div>
+              <h1>Customer Login</h1>
+              <p>Access your account dashboard and manage your funds.</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="customerLoginForm" class="input-group">
+          <div class="form-group">
+            <label for="customerId">Customer ID</label>
+            <input type="number" id="customerId" name="customerId" placeholder="Enter customer ID" required />
+          </div>
+          <div class="form-group">
+            <label for="customerPassword">Password</label>
+            <input type="password" id="customerPassword" name="customerPassword" placeholder="Enter password" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Sign in</button>
+        </form>
+
+        <div class="auth-footer">
+          <a href="/admin-login">Admin Login</a>
+          <a href="/forgot-password">Forgot password?</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/customer-login.js"></script>
+  </body>
+</html>

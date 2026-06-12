@@ -1,0 +1,71 @@
+[
+  {
+    "accountNumber": 1001,
+    "name": "Aditya Rawat",
+    "email": "aditya@example.com",
+    "mobile": "9876543210",
+    "password": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+    "balance": 9900,
+    "transactions": [
+      {
+        "type": "Withdraw",
+        "amount": 100,
+        "date": "12/06/2026",
+        "time": "15:16:50",
+        "updatedBalance": 9900
+      },
+      {
+        "type": "Deposit",
+        "amount": 5000,
+        "date": "12/06/2026",
+        "time": "15:16:32",
+        "updatedBalance": 10000
+      },
+      {
+        "type": "Withdraw",
+        "amount": 1000,
+        "date": "12/06/2026",
+        "time": "14:26:40",
+        "updatedBalance": 5000
+      },
+      {
+        "type": "Deposit",
+        "amount": 1000,
+        "date": "12/06/2026",
+        "time": "13:09:49",
+        "updatedBalance": 6000
+      },
+      {
+        "type": "Deposit",
+        "amount": 5000,
+        "date": "2026-06-12",
+        "time": "10:00:00",
+        "updatedBalance": 5000
+      }
+    ]
+  },
+  {
+    "accountNumber": 1002,
+    "name": "Aman Singh",
+    "email": "aman@example.com",
+    "mobile": "9876543210",
+    "password": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+    "balance": 1900,
+    "transactions": [
+      {
+        "type": "Withdraw",
+        "amount": 100,
+        "date": "12/06/2026",
+        "time": "13:13:02",
+        "updatedBalance": 1900
+      },
+      {
+        "type": "Deposit",
+        "amount": 2000,
+        "date": "12/06/2026",
+        "time": "13:11:19",
+        "updatedBalance": 2000
+      }
+    ]
+  }
+]

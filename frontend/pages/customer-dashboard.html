@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Dashboard | AR Bank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body class="dashboard-layout">
+    <div class="page-loader hidden" id="pageLoader">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-icon">AR</span>
+          <div>
+            <strong>AR Bank</strong>
+            <p>Customer dashboard</p>
+          </div>
+        </div>
+
+        <nav class="nav-links">
+          <button class="nav-item active" data-target="overview"><i class="fas fa-chart-line"></i> Dashboard</button>
+          <button class="nav-item" data-target="profile"><i class="fas fa-user"></i> Profile</button>
+          <button class="nav-item" data-target="transactions"><i class="fas fa-receipt"></i> Transactions</button>
+          <button class="nav-item" data-target="deposit"><i class="fas fa-arrow-down"></i> Deposit</button>
+          <button class="nav-item" data-target="withdraw"><i class="fas fa-arrow-up"></i> Withdraw</button>
+          <button class="nav-item" data-target="security"><i class="fas fa-lock"></i> Security</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="sidebarThemeToggle" class="btn btn-secondary theme-toggle-btn" type="button" aria-label="Toggle theme">
+            <span class="theme-icon">☀️</span>
+            <span class="theme-label">Light Mode</span>
+          </button>
+          <button id="customerLogout" class="btn btn-danger"><i class="fas fa-right-from-bracket"></i> Logout</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div class="topbar">
+          <div class="dashboard-header">
+            <div>
+              <p class="eyebrow">Welcome Back 👋</p>
+              <h2 id="customerOverviewName">Customer</h2>
+              <p class="subtext">Manage your balance, move money, and review activity instantly.</p>
+              <div class="dashboard-meta">
+                <span id="customerAccountNumberHeader">Account # -</span>
+                <span id="customerDateTime">Loading current time...</span>
+              </div>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <div class="status-pill success"><i class="fas fa-check-circle"></i> Active</div>
+            <button id="sidebarToggle" class="btn btn-ghost"><i class="fas fa-bars"></i></button>
+          </div>
+        </div>
+
+        <section class="page active" data-page="overview">
+          <div class="overview-hero-panel">
+            <div class="hero-content">
+              <div>
+                <p class="eyebrow">Customer status</p>
+                <h3>Active account</h3>
+                <p class="subtext">Your account is in good standing. View your latest activity and keep your wallet healthy.</p>
+              </div>
+              <div class="hero-chips">
+                <span class="hero-chip"><i class="fas fa-id-card-alt"></i> <strong id="customerAccountNumberHero">-</strong></span>
+                <span class="hero-chip"><i class="fas fa-user-check"></i> Active</span>
+              </div>
+            </div>
+            <div class="hero-illustration">
+              <div class="bank-illustration"><i class="fas fa-piggy-bank"></i></div>
+            </div>
+          </div>
+
+          <div class="dashboard-summary summary-grid">
+            <div class="summary-card">
+              <span class="icon"><i class="fas fa-wallet"></i></span>
+              <p>Available balance</p>
+              <strong id="customerBalance">₹0</strong>
+            </div>
+            <div class="summary-card">
+              <span class="icon"><i class="fas fa-calendar-check"></i></span>
+              <p>Last login</p>
+              <strong id="customerLastLogin">-</strong>
+            </div>
+            <div class="summary-card">
+              <span class="icon"><i class="fas fa-phone"></i></span>
+              <p>Registered mobile</p>
+              <strong id="customerPhone">-</strong>
+            </div>
+            <div class="summary-card">
+              <span class="icon"><i class="fas fa-building-columns"></i></span>
+              <p>Account type</p>
+              <strong id="customerType">-</strong>
+            </div>
+          </div>
+
+          <div class="quick-actions-grid">
+            <button class="action-card" data-target="deposit">
+              <div class="action-icon"><i class="fas fa-money-bill-wave"></i></div>
+              <div>
+                <p>Deposit</p>
+                <strong>Quick top-up</strong>
+              </div>
+            </button>
+            <button class="action-card" data-target="withdraw">
+              <div class="action-icon warning"><i class="fas fa-money-bill-transfer"></i></div>
+              <div>
+                <p>Withdraw</p>
+                <strong>Move funds</strong>
+              </div>
+            </button>
+            <button class="action-card" data-target="transactions">
+              <div class="action-icon info"><i class="fas fa-file-invoice-dollar"></i></div>
+              <div>
+                <p>History</p>
+                <strong>Recent activity</strong>
+              </div>
+            </button>
+          </div>
+
+          <div class="section-card recent-activity-panel">
+            <div class="section-title">
+              <div>
+                <h3>Recent activity</h3>
+                <p>Latest account events and transaction updates. Newest first.</p>
+              </div>
+            </div>
+            <div id="customerRecentActivity" class="timeline-list"></div>
+          </div>
+
+          <div class="overview-stats-grid">
+            <div class="stat-card">
+              <p>Current Balance</p>
+              <strong id="customerOverviewBalance">₹0</strong>
+            </div>
+            <div class="stat-card">
+              <p>Total Deposits</p>
+              <strong id="customerTotalDeposits">₹0</strong>
+            </div>
+            <div class="stat-card">
+              <p>Total Withdrawals</p>
+              <strong id="customerTotalWithdrawals">₹0</strong>
+            </div>
+            <div class="stat-card">
+              <p>Total Transactions</p>
+              <strong id="customerTotalTransactions">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="profile">
+          <div class="section-title">
+            <h2>Profile</h2>
+            <p>Update your details and keep your account information current.</p>
+          </div>
+          <div class="profile-card">
+            <div class="info-box">
+              <h4>Account summary</h4>
+              <p>Name: <strong id="customerNameTitle">-</strong></p>
+              <p>Account: <strong id="customerAccountNumber">-</strong></p>
+              <p>Phone: <strong id="customerPhoneDetail">-</strong></p>
+              <p>Email: <strong id="customerEmailDetail">support@arbank.example</strong></p>
+            </div>
+            <form id="customerProfileForm" class="form-card input-group">
+              <div class="form-group">
+                <label for="customerUpdateName">Full name</label>
+                <input id="customerUpdateName" name="customerUpdateName" required />
+              </div>
+              <div class="form-group">
+                <label for="customerUpdatePhone">Phone number</label>
+                <input id="customerUpdatePhone" name="customerUpdatePhone" required />
+              </div>
+              <button class="btn btn-primary" type="submit">Save profile</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="page" data-page="transactions">
+          <div class="section-title">
+            <h2>Transaction history</h2>
+            <p>Review every movement and export your records.</p>
+          </div>
+          <div class="form-card action-grid">
+            <div class="form-group">
+              <label for="customerTransactionSearch">Search</label>
+              <input id="customerTransactionSearch" placeholder="Filter by type or description" />
+            </div>
+            <div class="form-group">
+              <label>&nbsp;</label>
+              <div class="action-grid">
+                <button id="customerExportCSV" class="btn btn-secondary">Export CSV</button>
+              </div>
+            </div>
+          </div>
+          <div class="card overflow-auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Amount</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody id="customerTransactionTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="page" data-page="deposit">
+          <div class="section-title">
+            <h2>Deposit funds</h2>
+            <p>Add money to your account instantly.</p>
+          </div>
+          <div class="form-card">
+            <form id="customerDepositForm" class="input-group">
+              <div class="form-group">
+                <label for="depositAmount">Amount</label>
+                <input type="number" id="depositAmount" name="depositAmount" value="0" required />
+              </div>
+              <div class="form-group">
+                <label for="depositDescription">Description</label>
+                <input id="depositDescription" name="depositDescription" placeholder="Purpose" />
+              </div>
+              <button class="btn btn-success" type="submit">Deposit now</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="page" data-page="withdraw">
+          <div class="section-title">
+            <h2>Withdraw funds</h2>
+            <p>Request a secure withdrawal from your balance.</p>
+          </div>
+          <div class="form-card">
+            <form id="customerWithdrawForm" class="input-group">
+              <div class="form-group">
+                <label for="withdrawAmount">Amount</label>
+                <input type="number" id="withdrawAmount" name="withdrawAmount" value="0" required />
+              </div>
+              <div class="form-group">
+                <label for="withdrawDescription">Description</label>
+                <input id="withdrawDescription" name="withdrawDescription" placeholder="Purpose" />
+              </div>
+              <button class="btn btn-danger" type="submit">Withdraw now</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="page" data-page="security">
+          <div class="section-title">
+            <h2>Security</h2>
+            <p>Keep your account protected and update your password.</p>
+          </div>
+          <div class="form-card">
+            <form id="customerPasswordForm" class="input-group">
+              <div class="form-group">
+                <label for="currentPassword">Current password</label>
+                <input type="password" id="currentPassword" required />
+              </div>
+              <div class="form-group">
+                <label for="newCustomerPasswordField">New password</label>
+                <input type="password" id="newCustomerPasswordField" required />
+              </div>
+              <button class="btn btn-primary" type="submit">Update password</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/customer-dashboard.js"></script>
+  </body>
+</html>
